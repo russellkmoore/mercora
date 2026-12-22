@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
   const config = getStoreConfig();
   const disallow = ["/admin/", "/api/", "/_next/", "/data/"];
 
-    return {
+  return {
     rules: config.deployment.indexable
       ? { userAgent: "*", allow: "/", disallow }
       : [
@@ -16,3 +16,4 @@ export default function robots(): MetadataRoute.Robots {
         ],
     sitemap: config.deployment.indexable ? `${config.urls.site}/sitemap.xml` : undefined,
   };
+}
